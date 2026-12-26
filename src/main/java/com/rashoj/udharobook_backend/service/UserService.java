@@ -1,7 +1,9 @@
 package com.rashoj.udharobook_backend.service;
 
 import com.rashoj.udharobook_backend.dto.requestDto.LoginReqDto;
+import com.rashoj.udharobook_backend.dto.requestDto.PasswordReqDto;
 import com.rashoj.udharobook_backend.dto.requestDto.UserReqDto;
+import com.rashoj.udharobook_backend.dto.responseDto.UserResDto;
 import com.rashoj.udharobook_backend.entity.User;
 import com.rashoj.udharobook_backend.jwtConfig.JwtUtils;
 import com.rashoj.udharobook_backend.mapper.UserMapper;
@@ -46,6 +48,22 @@ public class UserService {
 
     }
     @Transactional
+    public String updatePassword(PasswordReqDto passwordReqDto,String email){
+        if(!passwordReqDto.getPassword().equals(passwordReqDto.getConfirmPassword())){
+            throw new  RuntimeException("Passwords don't match");
+        }
+        User user=userRepo.findByEmail(email).orElseThrow(()-> new RuntimeException("User Not found with this email"));
+        user.setPassword(passwordEncoder.encode(passwordReqDto.getPassword()));
+        userRepo.save(user);
+        return "password changed successfully";
+    }
+    @Transactional
+    public String updateProfile(UserReqDto userReqDto,String email){
+        User user=userRepo.findByEmail(email).orElseThrow(()-> new RuntimeException("User Not found with this email"));
+        userRepo.save(userMapper.toEntity(userReqDto,user));
+        return "User updated successfully";
+    }
+    @Transactional
     public String logout(String authHeader){
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             throw new RuntimeException("Invalid token");
@@ -55,5 +73,10 @@ public class UserService {
         Date expiry=jwtUtils.getExpiration(token);
         tokenBlacklistService.blackListToken(token,expiry);
         return "Logout successfully";
+    }
+    @Transactional(readOnly = true)
+    public UserResDto getProfile(String email){
+        User user =userRepo.findByEmail(email).orElseThrow(()-> new RuntimeException("User Not found with this email"));
+        return userMapper.toDto(user);
     }
 }

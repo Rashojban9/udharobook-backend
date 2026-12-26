@@ -19,3 +19,6 @@ server:
   servlet:
     context-path: /api
 
+app:
+  keep-alive:
+    url: ${APP_KEEP_ALIVE_URL:http://localhost:8080/api/public/health}

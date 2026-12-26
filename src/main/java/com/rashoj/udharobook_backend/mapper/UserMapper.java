@@ -7,14 +7,13 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
-    public User toEntity(UserReqDto userReqDto,User user) {
-user.setShopName(userReqDto.getShopName());
-user.setOwnerName(userReqDto.getOwnerName());
-user.setPhoneNumber(userReqDto.getPhoneNumber());
-user.setEmail(userReqDto.getEmail());
-user.setPassword(userReqDto.getPassword());
-user.setLocation(userReqDto.getLocation());
-return user;
+    public User toEntity(UserReqDto userReqDto, User user) {
+        if (userReqDto.getShopName() != null) user.setShopName(userReqDto.getShopName());
+        if (userReqDto.getOwnerName() != null) user.setOwnerName(userReqDto.getOwnerName());
+        if (userReqDto.getPhoneNumber() != null) user.setPhoneNumber(userReqDto.getPhoneNumber());
+        if (userReqDto.getEmail() != null) user.setEmail(userReqDto.getEmail());
+        if (userReqDto.getLocation() != null) user.setLocation(userReqDto.getLocation());
+        return user;
     }
     public UserResDto toDto(User user) {
         UserResDto userResDto = new UserResDto();
@@ -25,5 +24,6 @@ return user;
         userResDto.setLocation(user.getLocation());
         return  userResDto;
     }
+
 
 }
