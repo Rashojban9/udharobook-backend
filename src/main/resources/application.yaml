@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: udharobook-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${DB_USERNAME}
+    password: ${PASSWORD}
+    driver-class-name: ${DRIVER_CLASS_NAME}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  jwt:
+    secret: ${JWT_SECRET}
+  flyway:
+    enabled: true
+server:
+  port: ${PORT}
+  servlet:
+    context-path: /api
+
