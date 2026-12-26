@@ -11,7 +11,6 @@ import java.util.UUID;
 @Table(name = "users")
 @Getter
 @Setter
-@RequiredArgsConstructor
 @NoArgsConstructor
 
 public class User {
