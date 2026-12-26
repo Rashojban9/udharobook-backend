@@ -17,7 +17,7 @@ public class JwtUtils {
         this.key = Keys.hmacShaKeyFor(key.getBytes());
     }
     public String generateToken(String email){
-        return Jwts.builder().subject(email).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME)).compact();
+        return Jwts.builder().subject(email).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME)) .signWith(key) .compact();
     }
     public Date getExpiration(String token){
         return Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getBody().getExpiration();
